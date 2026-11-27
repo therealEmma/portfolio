@@ -119,9 +119,9 @@ export const projects = [
   },
   {
     id: uuid(),
-    title: "Lendsqr — Growth Automation Infrastructure",
+    title: "Lendsqr — Technical Automation",
     description:
-      "A collection of internal workflow automation systems designed to streamline sales operations, CRM processes, prospect engagement, and management reporting. Developed automated performance dashboards, scheduled email workflows, prospect screening pipelines, duplicate detection mechanisms, and automated follow-up systems with configurable processing limits.",
+      "Designed and developed internal software tools at Lendsqr, including custom CRM modules, operational dashboards, and workflow automation systems to streamline business processes and improve operational efficiency. Engineered API integrations, automated data processing pipelines, and reporting infrastructure using JavaScript, n8n, and Google Apps Script. Implemented scheduled background jobs, data validation, duplicate detection, batch processing, and automated communication workflows, with a focus on system reliability, maintainability, and reducing manual operational overhead.",
     isPrivate: true,
     liveLink: "",
     github: "",
