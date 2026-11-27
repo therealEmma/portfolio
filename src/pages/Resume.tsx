@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import resume from "../assets/Ozegbe_Emmanue_Updated_CV.pdf";
+import resume from "../assets/Ozegbe_Emmanuel_CV.pdf";
 import { MenuButtonContainer, MenuButtonWrapper, MenuLink } from "../UI/Button";
 import {
   ActionButton,
