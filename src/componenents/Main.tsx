@@ -1,131 +1,45 @@
-import { ReactNode } from "react";
-import { useLocation } from "react-router-dom";
-import { FaExternalLinkAlt } from "react-icons/fa";
-import profilePic from "../assets/profilepic.jpg";
-import {
-  Container,
-  Highlight,
-  SideBar,
-  SideBarBigHeading,
-  SideBarSmallHeading,
-  SideBarParagraph,
-  SideBarParagraphContainer,
-  SideBarMenu,
-  SideBarMenuList,
-  SideBarMenuItem,
-  MainView,
-  SideBarMenuLink,
-  SideBarMenuLinkUnderline,
-  SideBarMenuName,
-  SideBarFooter,
-  SideBarContact,
-  SideBarAvatarContainer,
-  SideBarAvatar,
-  SidebarSocials,
-  SideBarInspired,
-  SideBarInspiredContainer,
-  SideBarHeader,
-} from "../styles/Main.style";
-import Toggle from "./Toggle";
-import { ContactLinks, NavLinks } from "../utils/helpers";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { ContactLinks } from "../utils/helpers";
 
-interface Props {
-  children: ReactNode;
-  theme: string;
-  toggleTheme: (() => void);
+type HeaderProps = { theme: string; toggleTheme: () => void };
+
+function Header({ theme, toggleTheme }: HeaderProps) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  return (
+      <header className="masthead" onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}><div className="shell nav-row">
+        <Link className="brand" to="/" aria-label="Ozegbe Emmanuel, home"><span className="monogram" aria-hidden="true">oe<span>.</span></span><span>Ozegbe Emmanuel</span></Link>
+        <button ref={trigger} className="menu-toggle" type="button" aria-label="Main menu"
+          aria-controls="site-nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <FiX aria-hidden="true"/> : <FiMenu aria-hidden="true"/>}
+        </button>
+        <nav id="site-nav" aria-label="Main navigation" data-open={open} onClick={() => setOpen(false)}>
+          <NavLink end to="/">Home</NavLink><NavLink to="/work">Work</NavLink><NavLink to="/resume">Résumé</NavLink><NavLink to="/contact">Contact</NavLink>
+        </nav>
+        <button className="theme-switch" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"} title={theme === "dark" ? "Use light theme" : "Use dark theme"}>{theme === "dark" ? <FiSun/> : <FiMoon/>}</button>
+      </div></header>
+  );
 }
 
-export default function Main({ children, theme, toggleTheme }: Props) {
-  const location = useLocation();
-  const currentPath = location.pathname;
+export default function Main({ children, theme, toggleTheme }: HeaderProps & {children: ReactNode}) {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return (
-    <>
-    <Toggle theme={theme} toggleTheme={toggleTheme} />
-    <Container>
-      <SideBar>
-       <SideBarHeader>
-  <SideBarSmallHeading>Hello, I'm</SideBarSmallHeading>
-  <SideBarBigHeading>Ozegbe Emmanuel.</SideBarBigHeading>
-  <SideBarParagraphContainer>
-    <SideBarParagraph>
-  I'm a <Highlight>Backend Software Engineer</Highlight> specializing in{" "}
-  <Highlight>scalable architecture</Highlight> and high-concurrency systems. I excel at designing{" "}
-  <Highlight>resilient RESTful APIs</Highlight>, modeling complex{" "}
-  <Highlight>relational databases</Highlight>, and integrating{" "}
-  <Highlight>secure payment workflows</Highlight>. With deep expertise across{" "}
-  <Highlight>Node.js, PostgreSQL, and Redis</Highlight>, I build the reliable infrastructure that powers seamless user experiences.
-</SideBarParagraph>
-  </SideBarParagraphContainer>
-</SideBarHeader>
-          <SideBarMenu>
-            <SideBarMenuList>
-              {NavLinks.map((navItem, i) => {
-                return (
-                  <SideBarMenuItem
-                    title={navItem.name}
-                    key={navItem.id}
-                    $path={currentPath}
-                  >
-                    <SideBarMenuLink
-                      to={navItem.link}
-                      id={navItem.id}
-                      $active={currentPath === navItem.link}
-                    >
-                      <span>0{i}</span>
-                      <SideBarMenuLinkUnderline className="underline" />
-                      <SideBarMenuName>{navItem.name}</SideBarMenuName>
-                    </SideBarMenuLink>
-                  </SideBarMenuItem>
-                );
-              })}
-            </SideBarMenuList>
-          </SideBarMenu>
-        <SideBarFooter>
-          <SideBarContact>
-            <SideBarAvatarContainer>
-              <SideBarAvatar
-                src={profilePic}
-                alt="Ozegbe Emmanuel"
-              />
-            </SideBarAvatarContainer>
-            <SidebarSocials>
-              {ContactLinks.map((contact, i) => {
-                const Icon = contact.Icon;
-                return (
-                  <a
-                    id={`${i}`}
-                    key={contact.id}
-                    href={contact.link}
-                    className="socials__link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="icon icon--lg">
-                      {Icon && <Icon />}
-                    </span>
-                    <span className="text">{contact.name}</span>
-                    <span className="icon icon--sm">
-                      <FaExternalLinkAlt />
-                    </span>
-                  </a>
-                );
-              })}
-            </SidebarSocials>
-          </SideBarContact>
-          <SideBarInspiredContainer>
-            Inspired by{" "}
-            <SideBarInspired
-              href="https://lope.cell.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Lope Adebesin
-            </SideBarInspired>
-          </SideBarInspiredContainer>
-        </SideBarFooter>
-      </SideBar>
-      <MainView>{children}</MainView>
-    </Container>
-    </>
+    <div className="site" data-theme={theme}>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header key={pathname} theme={theme} toggleTheme={toggleTheme}/>
+      <main id="main" tabIndex={-1}>{children}</main>
+      <footer><div className="shell footer-row"><Link to="/" className="footer-name">Ozegbe Emmanuel<span>.</span></Link><div>{ContactLinks.map(link => <a href={link.link} key={link.id}>{link.name === "github" ? "GitHub" : "Email"}</a>)}<a href="https://www.linkedin.com/in/emmanuel-ozegbe-11a7bb25b/">LinkedIn</a></div></div></footer>
+    </div>
   );
 }

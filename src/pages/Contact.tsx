@@ -1,97 +1,21 @@
 import { Helmet } from "react-helmet";
-import {
-  Container,
-  Form,
-  FormContainer,
-  FormInput,
-  FormLabel,
-  FormMessage,
-  Heading,
-  Paragraph,
-} from "../styles/Contact.style";
-import { MenuButtonContainer, MenuButtonWrapper, MenuLink } from "../UI/Button";
-import { FormButton } from "../UI/Button";
 import { useForm, ValidationError } from "@formspree/react";
-import { toast } from "react-toastify";
+import { FiMail } from "react-icons/fi";
 
 export default function Contact() {
   const [state, handleSubmit] = useForm("xvgpypgp");
-
-  if (state.errors) {
-    toast.warn("There was an error sending your message", {
-      toastId: "error",
-    });
-  }
-
-  if (state.succeeded) {
-    toast.success("Your message has been delivered", {
-      toastId: "success",
-    });
-  }
-  return (
-    <Container>
-      <Helmet>
-        <title> Contact | Ozegbe Emmanue,l </title>
-      </Helmet>
-      <div>
-        <Heading>Talk to me</Heading>
-        <Paragraph>
-          Do you have a project for me or a Job? Feel free to contact me by
-          filling the form below
-        </Paragraph>
-        <FormContainer method="POST" onSubmit={handleSubmit}>
-          <Form>
-            <FormLabel htmlFor="name">Name</FormLabel>
-            <FormInput
-              required
-              id="name"
-              name="name"
-              type="text"
-              placeholder="What's your name?"
-            />
-          </Form>
-          <Form>
-            <FormLabel htmlFor="email">Email</FormLabel>
-            <FormInput
-              required
-              id="email"
-              type="email"
-              name="email"
-              placeholder="What's your @email?"
-            />
-            <ValidationError
-              prefix="Email"
-              field="email"
-              errors={state.errors}
-            />
-          </Form>
-          <Form>
-            <FormLabel htmlFor="message">Message</FormLabel>
-            <FormMessage
-              required
-              id="message"
-              name="message"
-              placeholder="What do you have to tell me/offer me?"
-            />
-            <ValidationError
-              prefix="Message"
-              field="message"
-              errors={state.errors}
-            />
-          </Form>
-          <Form>
-            <FormButton type="submit" disabled={state.submitting}>
-              {!state.submitting ? "Submit" : "Loading..."}
-            </FormButton>
-          </Form>
-        </FormContainer>
-      </div>
-      <MenuButtonContainer>
-        <MenuButtonWrapper>
-          <MenuLink to={"/work"}>Work</MenuLink>
-          <MenuLink to={"/resume"}>Resume</MenuLink>
-        </MenuButtonWrapper>
-      </MenuButtonContainer>
-    </Container>
-  );
+  return <section className="shell page-section contact">
+    <Helmet><title>Contact | Ozegbe Emmanuel</title></Helmet>
+    <div><p className="eyebrow"><span className="rule"/>Contact</p><h1 className="page-title">Get in <em>touch.</em></h1>
+      <p className="lede">Have a project in mind or a role you’d like to discuss? Tell me a little about it.</p>
+      <a className="email-link" href="mailto:eozegbe68@gmail.com"><FiMail/>eozegbe68@gmail.com</a></div>
+    {state.succeeded ? <div className="contact-form" role="status"><h2>Message received.</h2><p>Thanks for getting in touch.</p></div> :
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" required/>
+        <label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" required/><ValidationError prefix="Email" field="email" errors={state.errors}/>
+        <label htmlFor="message">Message</label><textarea id="message" name="message" rows={5} required/><ValidationError prefix="Message" field="message" errors={state.errors}/>
+        {state.errors && <p role="alert">Your message couldn’t be sent. Please try again or use the email link.</p>}
+        <button className="button primary" disabled={state.submitting}><FiMail/>{state.submitting ? "Sending…" : "Send message"}</button>
+      </form>}
+  </section>;
 }

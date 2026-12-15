@@ -1,62 +1,35 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { getAnalytics, logEvent } from "firebase/analytics";
-import { initializeApp } from "firebase/app";
-import { Helmet } from "react-helmet";
-import { darkTheme, lightTheme } from "./theme/Theme";
-import { GlobalStyles } from "./theme/globalStyles";
-import { ThemeProvider } from "styled-components";
+import { useEffect } from "react";
 import useDarkMode from "./hooks/useDarkMode";
 import Main from "./componenents/Main";
+import Home from "./componenents/Home";
 import Work from "./pages/Work";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import Mobile from "./componenents/Mobile";
 import { firebaseConfig } from "./utils/helpers";
-import { Bounce, ToastContainer } from "react-toastify";
 
-function App() {
-  const [theme, themeToggler] = useDarkMode();
-  const themeMode = theme === "dark" ? darkTheme : lightTheme;
-
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-
-  logEvent(analytics, "notification_received");
-
+export default function App() {
+  const [theme, toggleTheme] = useDarkMode();
+  useEffect(() => {
+    if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("YOUR_")) return;
+    void Promise.all([import("firebase/app"), import("firebase/analytics")]).then(async ([sdk, analytics]) => {
+      if (await analytics.isSupported()) {
+        analytics.logEvent(analytics.getAnalytics(sdk.initializeApp(firebaseConfig)), "page_view");
+      }
+    }).catch(() => {});
+  }, []);
   return (
-    <ThemeProvider theme={themeMode}>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme={theme}
-        transition={Bounce}
-      />
-      <GlobalStyles />
-      <BrowserRouter>
-        <Mobile />
-        <Main theme={theme} toggleTheme={themeToggler}>
-          <Helmet>
-            <title> Mayokun Areola </title>
-          </Helmet>
-          <Routes>
-            <Route path="/" element={<Work />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Main>
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <Main theme={theme} toggleTheme={toggleTheme}>
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Main>
+    </BrowserRouter>
   );
 }
-
-export default App;

@@ -1,45 +1,13 @@
 import { Helmet } from "react-helmet";
-import { Container, Heading, List, View, Wrapper } from "../styles/Work.style";
-import { projects } from "../utils/helpers";
 import Project from "../componenents/Project";
-import { MenuButtonContainer, MenuButtonWrapper, MenuLink } from "../UI/Button";
+import { projects } from "../utils/helpers";
 
 export default function Work() {
-  return (
-    <View>
-      <Helmet>
-        <title> Work | Ozegbe Emmanuel </title>
-      </Helmet>
-      <Wrapper>
-        {projects.length && (
-          <Container>
-            <Heading className="span--2">Projects</Heading>
-            <List>
-              {projects.map((project, i) => (
-                <Project
-                  className="card"
-                  key={project.id}
-                  title={project.title}
-                  description={project.description}
-                  isPrivate={project.isPrivate}
-                  github={project.github}
-                  live={project.liveLink}
-                  stack={project.stack}
-                  featured={project.featured}
-                  index={i}
-                  // theme={props.theme}
-                />
-              ))}
-            </List>
-          </Container>
-        )}
-      </Wrapper>
-      <MenuButtonContainer>
-        <MenuButtonWrapper>
-          <MenuLink to={"/resume"}>Resume</MenuLink>
-          <MenuLink to={"/contact"}>Contact</MenuLink>
-        </MenuButtonWrapper>
-      </MenuButtonContainer>
-    </View>
-  );
+  return <section className="shell page-section">
+    <Helmet><title>Work | Ozegbe Emmanuel</title></Helmet>
+    <p className="eyebrow"><span className="rule"/>Project portfolio</p>
+    <h1 className="page-title">Engineering <em>work.</em></h1>
+    <p className="lede">A collection of marketplaces, payment systems, developer tools, and experiments I’ve helped build.</p>
+    <div className="project-grid">{projects.map(project => <Project key={project.id} project={project}/>)}</div>
+  </section>;
 }

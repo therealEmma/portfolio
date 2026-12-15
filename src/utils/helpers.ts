@@ -1,4 +1,5 @@
 import uuid from "react-uuid";
+import { coreStack } from "./coreStack";
 import { FaGithub, FaAt } from "react-icons/fa6";
 
 export const firebaseConfig = {
@@ -119,14 +120,14 @@ export const projects = [
   },
   {
     id: uuid(),
-    title: "Lendsqr — Technical Automation",
+    title: "Lendsqr — Product Operations",
     description:
-      "Designed and developed internal software tools at Lendsqr, including custom CRM modules, operational dashboards, and workflow automation systems to streamline business processes and improve operational efficiency. Engineered API integrations, automated data processing pipelines, and reporting infrastructure using JavaScript, n8n, and Google Apps Script. Implemented scheduled background jobs, data validation, duplicate detection, batch processing, and automated communication workflows, with a focus on system reliability, maintainability, and reducing manual operational overhead.",
+      "I troubleshoot payment and API issues on Lendsqr’s lending platform. I check transaction records in Metabase, review service activity in Grafana, and replay requests in Postman to identify where a payment or API call failed.",
     isPrivate: true,
     liveLink: "",
     github: "",
     stack:
-      "n8n + JavaScript + Google Apps Script + Google Sheets API + Gmail API + REST APIs",
+      "Metabase + Grafana + Postman + REST APIs",
     featured: true,
   },
   {
@@ -180,29 +181,7 @@ export const projects = [
 ];
 
 export const resumeObj = {
-  coreTechnologies: [
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "Express.js",
-    "PostgreSQL",
-    "Prisma ORM",
-    "Redis",
-    "Socket.io",
-    "REST APIs",
-    "React.js",
-    "Next.js",
-    "React Native",
-    "Python",
-    "SQL",
-    "HTML",
-    "CSS",
-    "Tailwind CSS",
-    "Git",
-    "GitHub",
-    "n8n",
-    "Google Apps Script",
-  ],
+  coreTechnologies: coreStack.map(technology => technology.name),
 
   familiarWith: [
     "Go",
@@ -256,26 +235,16 @@ export const resumeObj = {
     {
       id: uuid(),
       company: "Lendsqr",
-      position: "Technical Automation and Operations (Growth — NYSC)",
+      position: "Product Operations",
       startDate: "August 2026",
       endDate: "Present",
       description:
-        "Developing internal workflow automation solutions and supporting technical operations within a lending infrastructure SaaS company, with a focus on CRM processes, data processing, operational efficiency, and automated reporting.",
+        "Investigate payment failures and troubleshoot API issues on Lendsqr’s lending platform.",
 
       achievements: [
-        "Designed and implemented workflow automations using n8n, JavaScript, and Google Apps Script to streamline repetitive operational processes and reduce manual data handling.",
-
-        "Engineered automated sales performance reporting pipelines that aggregate prospect engagement data, calculate conversion metrics, track individual performance, and distribute structured reports to management.",
-
-        "Developed scheduled email outreach and follow-up workflows integrating Gmail and Google Sheets, incorporating configurable batch limits, eligibility validation, duplicate prevention, and processing logs.",
-
-        "Implemented prospect screening mechanisms to identify previously engaged organizations and prevent redundant outreach across existing operational records.",
-
-        "Contributed to CRM customization and workflow configuration, supporting structured lead management, operational visibility, and internal business processes.",
-
-        "Developed reusable JavaScript data transformation utilities for normalizing spreadsheet records, validating contact information, calculating reporting periods, and generating structured operational reports.",
-
-        "Implemented email thread matching and follow-up eligibility checks to maintain conversation continuity and enforce minimum intervals between prospect communications.",
+        "Use Metabase to trace a payment through its transaction records and check its recorded status.",
+        "Review Grafana logs and metrics around the time of a reported issue to narrow down the cause.",
+        "Reproduce API requests in Postman and inspect the status codes and response bodies to understand what went wrong.",
       ],
     },
 

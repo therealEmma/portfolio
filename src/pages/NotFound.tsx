@@ -1,24 +1,5 @@
 import { Helmet } from "react-helmet";
-import {
-  ErrorContainer,
-  ErrorHeading,
-  ErrorParagraph,
-  ErrorLink,
-} from "../styles/NotFound.style";
-
+import { Link } from "react-router-dom";
 export default function NotFound() {
-  return (
-    <div>
-      <Helmet>
-        <title> 404 | Mayokun Areola</title>
-      </Helmet>
-      <ErrorContainer>
-        <ErrorHeading>404</ErrorHeading>
-        <ErrorParagraph>Seems like you got lost.</ErrorParagraph>
-        <ErrorLink to="/" >
-          Home
-        </ErrorLink>
-      </ErrorContainer>
-    </div>
-  );
+  return <section className="shell page-section"><Helmet><title>Page not found | Ozegbe Emmanuel</title></Helmet><p className="eyebrow">404</p><h1 className="page-title">Page not <em>found.</em></h1><Link className="button primary" to="/">Back to home</Link></section>;
 }
