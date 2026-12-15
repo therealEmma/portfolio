@@ -1,6 +1,7 @@
+import { FaCss3Alt } from "react-icons/fa";
 import { FiCode, FiCreditCard, FiDatabase, FiShare2 } from "react-icons/fi";
 import {
-  SiCss3, SiExpress, SiGit, SiGithub, SiGoogleappsscript, SiGrafana, SiHtml5,
+  SiExpress, SiGit, SiGithub, SiGoogleappsscript, SiGrafana, SiHtml5,
   SiJavascript, SiMetabase, SiN8N, SiNextdotjs, SiNodedotjs, SiPostgresql,
   SiPostman, SiPrisma, SiPython, SiReact, SiRedis, SiSocketdotio, SiTailwindcss,
   SiTypescript,
@@ -25,7 +26,7 @@ export const coreStack = [
   { name: "React Native", Icon: SiReact },
   { name: "Tailwind CSS", Icon: SiTailwindcss },
   { name: "HTML", Icon: SiHtml5 },
-  { name: "CSS", Icon: SiCss3 },
+  { name: "CSS", Icon: FaCss3Alt },
   { name: "Metabase", Icon: SiMetabase },
   { name: "Grafana", Icon: SiGrafana },
   { name: "Postman", Icon: SiPostman },
